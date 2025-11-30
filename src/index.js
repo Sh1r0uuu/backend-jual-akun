@@ -3,7 +3,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import accountRoutes from "./routes/accountRoutes.js";
 import gameRoutes from "./routes/gameRoutes.js";
-import authRoutes from "./routes/authRoutes.js"; // <-- Import Auth
+import authRoutes from "./routes/authRoutes.js";
 
 dotenv.config();
 
@@ -15,7 +15,7 @@ app.use(express.json());
 
 app.use("/api/accounts", accountRoutes);
 app.use("/api/games", gameRoutes);
-app.use("/api/auth", authRoutes); // <-- Pasang Auth
+app.use("/api/auth", authRoutes); 
 
 app.listen(port, () => {
   console.log(`Server jual akun berjalan di port ${port}`);

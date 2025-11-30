@@ -20,30 +20,21 @@ export const AccountModel = {
     return data;
   },
 
-  // Update logika Create
   async createAccount(accountData, sellerData, existingSellerId = null) {
     let sellerId = existingSellerId;
 
-    // Jika TIDAK ada ID (Guest), buat seller baru di database
     if (!sellerId) {
         const { data: seller, error: sellerError } = await supabase
-        .from("sellers")
-        .insert([sellerData])
-        .select()
-        .single();
+        .from("sellers").insert([sellerData]).select().single();
         
         if (sellerError) throw sellerError;
         sellerId = seller.id;
     }
 
-    // Simpan akun dengan ID Penjual yang benar (Entah baru atau yg login)
     const payload = { ...accountData, seller_id: sellerId };
     
     const { data: account, error: accountError } = await supabase
-      .from("accounts")
-      .insert([payload])
-      .select()
-      .single();
+      .from("accounts").insert([payload]).select().single();
 
     if (accountError) throw accountError;
     return account;

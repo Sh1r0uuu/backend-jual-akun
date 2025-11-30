@@ -19,22 +19,14 @@ export const AccountController = {
     }
   },
 
-  // Fungsi Create yang sudah di-update
   async create(req, res) {
     try {
-      const { 
-        title, description, price, image_url, game_id, // Data Akun
-        seller_name, seller_wa, seller_id // Data Penjual (seller_id dari login)
-      } = req.body;
+      const { title, description, price, image_url, game_id, seller_name, seller_wa, seller_id } = req.body;
 
       const accountData = { title, description, price, image_url, game_id };
+      const sellerData = { name: seller_name, whatsapp_number: seller_wa, role: 'user' }; 
       
-      // Kirim seller_id juga ke model
-      const newAccount = await AccountModel.createAccount(
-        accountData, 
-        { name: seller_name, whatsapp_number: seller_wa },
-        seller_id // Parameter baru
-      );
+      const newAccount = await AccountModel.createAccount(accountData, sellerData, seller_id);
       
       res.status(201).json(newAccount);
     } catch (err) {
